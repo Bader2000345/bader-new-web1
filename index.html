@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبة الخبرات</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #d97706;
+            --primary-light: #f97316;
+            --secondary: #a855f7;
+            --secondary-light: #d8b4fe;
+            --background: #faf8f6;
+            --foreground: #1f2937;
+            --card: #ffffff;
+            --border: #e5e7eb;
+            --muted: #f3f4f6;
+            --muted-foreground: #6b7280;
+        }
+
+        body {
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 2rem;
+            }
+        }
+
+        /* Navbar */
+        nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .navbar-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: var(--foreground);
+        }
+
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: bold;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-button {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            transition: transform 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .nav-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(217,119,6,0.05)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            border: none;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(217, 119, 6, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--foreground);
+            border: 2px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 4rem 0;
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 3rem;
+            height: 3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        /* Featured Section */
+        .featured {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--muted-foreground);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Empty State */
+        .empty-state {
+            background: var(--card);
+            border: 2px dashed var(--border);
+            border-radius: 1rem;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .empty-icon {
+            width: 4rem;
+            height: 4rem;
+            background: var(--muted);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted-foreground);
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--muted-foreground);
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Experience Card (New Style) */
+        .experiences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .experience-card {
+            background: var(--card);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .experience-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .experience-card .experience-category {
+            font-size: 0.875rem;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .experience-card .experience-snippet {
+            color: var(--muted-foreground);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            /* Limit snippet length */
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .read-more {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .read-more:hover {
+            text-decoration: underline;
+        }
+
+        .actions-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+        }
+
+        .actions-buttons button {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .delete-btn {
+            background: #dc2626; /* Red-600 */
+            color: white;
+        }
+        
+        .delete-btn:hover {
+            opacity: 0.8;
+        }
+
+        .edit-btn {
+            background: #2563eb; /* Blue-600 */
+            color: white;
+        }
+
+        .edit-btn:hover {
+            opacity: 0.8;
+        }
+        
+        .add-another-link {
+            color: var(--secondary); 
+            text-decoration: none; 
+            display: block; 
+            margin-top: 10px; 
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .add-another-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.05) 0%, rgba(168, 85, 247, 0.05) 100%);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .category-card {
+            background: var(--card);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .category-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .category-emoji {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        .category-count {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 1.5rem;
+            color: white;
+            text-align: center;
+            margin: 3rem 0;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--primary);
+            margin: 0 auto;
+        }
+
+        .cta .btn:hover {
+            background: var(--muted);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0 1rem;
+            margin-top: 5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--muted);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted-foreground);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <div class="navbar-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">📚</div>
+                    <div class="logo-text">مكتبة الخبرات</div>
+                </a>
+                <div class="nav-links">
+                    <a href="#home">الرئيسية</a>
+                    <a href="#experiences">الخبرات</a>
+                    <a href="#categories">الفئات</a>
+                    <a href="#about">من نحن</a>
+                    <a href="share_experience.html" class="nav-button">شارك خبرتك</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    تعلّم من تجارب
+                    <span class="gradient">الآخرين</span>
+                    وشارك خبراتك
+                </h1>
+                <p>
+                    مكتبة الخبرات هي منصة تجمع الخبرات العملية الحقيقية من أشخاص حقيقيين. 
+                    تعلم من تجارب الآخرين، شارك قصتك، وساهم في بناء مجتمع معرفي متميز.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#experiences" class="btn btn-primary">
+                        استكشف الخبرات
+                        <span>←</span>
+                    </a>
+                    <a href="share_experience.html" class="btn btn-outline">شارك خبرتك</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-value" id="experiences-count">0</div>
+                    <div class="stat-label">خبرة مشاركة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">عضو نشط</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">قراءة يومية</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">تقييم متوسط</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured" id="experiences">
+        <div class="container">
+            <h2 class="section-title">خبرات مميزة</h2>
+            <p class="section-subtitle">
+                اكتشف أفضل الخبرات والتجارب العملية التي شاركها أعضاء مجتمعنا
+            </p>
+            
+            <div id="experiences-list">
+                <div class="empty-state" id="empty-state">
+                    <div class="empty-icon">📖</div>
+                    <h3>لا توجد خبرات حتى الآن</h3>
+                    <p>
+                        كن أول من يشارك خبرتك! شارك قصتك والدروس التي تعلمتها لتساعد الآخرين على النمو والتطور.
+                    </p>
+                    <a href="share_experience.html" class="btn btn-primary">
+                        <span>➕</span>
+                        شارك خبرتك الأولى
+                    </a>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#experiences" class="btn btn-outline">
+                    عرض المزيد من الخبرات
+                    <span>←</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="container">
+            <h2 class="section-title">تصفح حسب الفئة</h2>
+            <p class="section-subtitle">
+                اختر المجال الذي يهمك واستكشف الخبرات المتعلقة به
+            </p>
+            
+            <div class="categories-grid">
+                <div class="category-card" data-category="تقنية">
+                    <div class="category-emoji">💻</div>
+                    <div class="category-name">تقنية</div>
+                    <div class="category-count" id="count-تقنية">0 خبرة</div>
+                </div>
+                <div class="category-card" data-category="ريادة أعمال">
+                    <div class="category-emoji">🚀</div>
+                    <div class="category-name">ريادة أعمال</div>
+                    <div class="category-count" id="count-ريادة أعمال">0 خبرة</div>
+                </div>
+                <div class="category-card" data-category="تطوير مهني">
+                    <div class="category-emoji">📈</div>
+                    <div class="category-name">تطوير مهني</div>
+                    <div class="category-count" id="count-تطوير مهني">0 خبرة</div>
+                </div>
+                <div class="category-card" data-category="تعليم">
+                    <div class="category-emoji">📚</div>
+                    <div class="category-name">تعليم</div>
+                    <div class="category-count" id="count-تعليم">0 خبرة</div>
+                </div>
+                <div class="category-card" data-category="صحة">
+                    <div class="category-emoji">🏥</div>
+                    <div class="category-name">صحة</div>
+                    <div class="category-count" id="count-صحة">0 خبرة</div>
+                </div>
+                <div class="category-card" data-category="سفر">
+                    <div class="category-emoji">✈️</div>
+                    <div class="category-name">سفر</div>
+                    <div class="category-count" id="count-سفر">0 خبرة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="cta">
+                <h2>هل لديك خبرة تريد مشاركتها؟</h2>
+                <p>
+                    انضم إلى مجتمعنا وشارك تجربتك لتساعد الآخرين على التعلم والنمو
+                </p>
+                <a href="share_experience.html" class="btn" style="background: white; color: var(--primary);">
+                    ابدأ المشاركة الآن
+                    <span>←</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                        <div class="logo-icon" style="width: 2rem; height: 2rem; font-size: 1rem;">📚</div>
+                        <div class="logo-text" style="font-size: 1rem;">مكتبة الخبرات</div>
+                    </div>
+                    <p style="color: var(--muted-foreground); margin-bottom: 1rem;">
+                        منصة لمشاركة الخبرات العملية الحقيقية. نساعدك على التعلم من تجارب الآخرين ومشاركة خبراتك لتفيد المجتمع.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#experiences">الخبرات</a></li>
+                        <li><a href="#categories">الفئات</a></li>
+                        <li><a href="#about">من نحن</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" title="Facebook">f</a>
+                        <a href="#" class="social-link" title="Twitter">𝕏</a>
+                        <a href="https://www.instagram.com/bader2010446625/" class="social-link" title="Instagram">📷</a>
+                        <a href="#" class="social-link" title="LinkedIn">in</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2025 مكتبة الخبرات. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // دالة لحذف خبرة (متاحة عالمياً)
+        function deleteExperience(id) {
+            const numericId = parseInt(id);
+            if (isNaN(numericId)) return;
+            
+            if (!confirm('هل أنت متأكد من حذف هذه الخبرة نهائياً؟')) return;
+
+            const existingExperiencesJSON = localStorage.getItem('experiences');
+            if (!existingExperiencesJSON) return;
+
+            let experiences = JSON.parse(existingExperiencesJSON);
+            
+            experiences = experiences.filter(exp => exp.id !== numericId);
+            
+            // حفظ القائمة المحدثة وإعادة تحميل عرض الخبرات
+            localStorage.setItem('experiences', JSON.stringify(experiences));
+            loadExperiences(); 
+        }
+
+        // دالة لعرض الخبرات المحفوظة
+        function loadExperiences() {
+            const experiencesListEl = document.getElementById('experiences-list');
+            const emptyStateEl = document.getElementById('empty-state');
+            const experiencesCountEl = document.getElementById('experiences-count');
+            
+            // إعادة تعيين جميع عدادات الفئات إلى الصفر
+            document.querySelectorAll('.category-count').forEach(el => el.textContent = '0 خبرة');
+
+            // 1. قراءة البيانات من Local Storage
+            const existingExperiencesJSON = localStorage.getItem('experiences');
+            let experiences = [];
+            
+            if (existingExperiencesJSON) {
+                experiences = JSON.parse(existingExperiencesJSON);
+            }
+
+            // 2. تحديث عداد الخبرات
+            experiencesCountEl.textContent = experiences.length;
+
+            // 3. عرض الخبرات
+            if (experiences.length > 0) {
+                // إخفاء الرسالة الفارغة إذا كانت هناك خبرات
+                emptyStateEl.style.display = 'none';
+
+                // إنشاء شبكة للبطاقات (Grid)
+                const grid = document.createElement('div');
+                grid.className = 'experiences-grid';
+                
+                // عكس ترتيب الخبرات لعرض الأحدث أولاً
+                experiences.slice().reverse().forEach(exp => {
+                    // تحديث عداد الفئة
+                    const categoryCountEl = document.getElementById(`count-${exp.category}`);
+                    if (categoryCountEl) {
+                        const currentCount = parseInt(categoryCountEl.textContent.split(' ')[0]) || 0;
+                        categoryCountEl.textContent = `${currentCount + 1} خبرة`;
+                    }
+                    
+                    // إنشاء بطاقة الخبرة وإضافة أزرار الإدارة
+                    const card = document.createElement('div');
+                    card.className = 'experience-card';
+                    card.innerHTML = `
+                        <h3>${exp.title}</h3>
+                        <span class="experience-category">الفئة: ${exp.category}</span>
+                        <p class="experience-snippet">${exp.details.substring(0, 150)}...</p>
+                        
+                        <a href="#" class="read-more" data-id="${exp.id}">اقرأ المزيد</a>
+                        
+                        <div class="actions-buttons">
+                            <button class="delete-btn" data-id="${exp.id}">حذف</button>
+                            <button class="edit-btn" data-id="${exp.id}">تعديل</button>
+                        </div>
+                        
+                        <a href="share_experience.html" class="add-another-link">
+                            ➕ أضف خبرة أخرى
+                        </a>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                // إزالة أي محتوى قديم وإضافة الشبكة الجديدة
+                experiencesListEl.innerHTML = '';
+                experiencesListEl.appendChild(grid);
+                
+                // 4. ربط وظائف "اقرأ المزيد" و "حذف" و "تعديل"
+                
+                // وظيفة اقرأ المزيد (باستخدام alert)
+                document.querySelectorAll('.read-more').forEach(link => {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const id = parseInt(this.dataset.id);
+                        // البحث عن الخبرة الصحيحة باستخدام المعرف
+                        const exp = experiences.find(e => e.id === id); 
+                        if (exp) {
+                            alert(`
+عنوان الخبرة: ${exp.title}
+الفئة: ${exp.category}
+=======================================
+التفاصيل الكاملة:
+${exp.details}
+                            `);
+                        }
+                    });
+                });
+
+                // وظيفة الحذف
+                document.querySelectorAll('.delete-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const id = this.dataset.id;
+                        deleteExperience(id);
+                    });
+                });
+                
+                // وظيفة التعديل (تنبيه فقط)
+                document.querySelectorAll('.edit-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        alert('وظيفة التعديل غير متاحة حالياً في هذا النموذج الثابت، يمكنك حذف الخبرة وإضافتها من جديد.');
+                    });
+                });
+
+
+            } else {
+                // إذا لم تكن هناك خبرات، تأكد من عرض الرسالة الفارغة
+                 experiencesListEl.innerHTML = '';
+                 experiencesListEl.appendChild(emptyStateEl);
+                 emptyStateEl.style.display = 'block';
+            }
+        }
+
+        // استدعاء الدالة عند تحميل الصفحة
+        document.addEventListener('DOMContentLoaded', loadExperiences);
+
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
